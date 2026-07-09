@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andrea Colpas - Masoterapia y Estética</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter para tipografía elegante -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome para Iconos estilizados -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f3ff',
+                            100: '#e0e7ff',
+                            500: '#5170ff', // Color solicitado por el usuario
+                            600: '#3d5ce6',
+                            700: '#2a47cc',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animaciones personalizadas */
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(81, 112, 255, 0.4); }
+            50% { transform: scale(1.02); box-shadow: 0 0 15px 5px rgba(81, 112, 255, 0.2); }
+        }
+        .pulse-btn {
+            animation: pulse-soft 2s infinite ease-in-out;
+        }
+        .bg-glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        /* Ajuste fino para evitar bordes blancos en las imágenes de botones */
+        .img-button {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-tr from-slate-50 via-indigo-50 to-blue-100 min-h-screen text-slate-800 font-sans antialiased flex flex-col items-center justify-start pb-12">
+
+    <!-- Contenedor Principal (Optimizado para móvil y centrado en escritorio) -->
+    <main class="w-full max-w-md px-5 pt-8 flex flex-col items-center relative">
+        
+        <!-- Tarjeta de Perfil -->
+        <div class="w-full text-center mb-8 flex flex-col items-center">
+            <!-- Avatar con Foto Profesional Real de Referencia -->
+            <div class="relative mb-4">
+                <div class="absolute -inset-1.5 bg-gradient-to-r from-brand-500 to-indigo-400 rounded-full blur opacity-70 animate-pulse"></div>
+                <img src="https://i.postimg.cc/SxXQd0Jy/Avatar.png" 
+                     onerror="this.src='https://placehold.co/150x150/5170ff/ffffff?text=AC';" 
+                     alt="Andrea Colpas" 
+                     class="relative w-28 h-28 rounded-full object-cover border-4 border-white shadow-xl">
+                <!-- Estado Disponible Online -->
+                <span class="absolute bottom-1 right-2 bg-emerald-500 border-2 border-white w-4.5 h-4.5 rounded-full flex items-center justify-center" title="Disponible para citas hoy">
+                    <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping"></span>
+                </span>
+            </div>
+
+            <!-- Logotipo y Nombre -->
+            <div class="flex items-center justify-center gap-2 mb-1">
+                <!-- SVG Elegante inspirado en tu logo de flor de loto -->
+                <svg class="w-6 h-6 text-brand-500" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4C13.5,6.5 15.5,8 18,9C16.5,10.5 15,13 14,16C13,13 11.5,10.5 10,9C12.5,8 14.5,6.5 16,4M12,6C11,8.5 9,10 6.5,11C8,12.5 9.5,15 10.5,18C11.5,15 13,12.5 14.5,11C12,10 10,8.5 12,6Z" />
+                </svg>
+                <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Andrea Colpas</h1>
+            </div>
+            
+            <p class="text-xs font-semibold uppercase tracking-widest text-brand-500 mb-2">ESPECIALISTA MASOTERAPEUTA</p>
+            
+            <!-- Pequeña Bio de Presentación -->
+            <p class="text-xs text-slate-600 max-w-xs leading-relaxed">
+                Especialista en restaurar tu equilibrio corporal y realzar tu bienestar. Tratamientos premium personalizados diseñados para liberar el estrés, Renovar tu piel y Moldear tu Figura.
+            </p>
+
+            <!-- Redes Sociales Rápidas -->
+            <div class="flex gap-4 mt-4">
+                <a href="#" class="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center text-slate-600 hover:text-brand-500 hover:shadow-md transition-all duration-300">
+                    <i class="fab fa-instagram text-lg"></i>
+                </a>
+                <a href="#" class="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center text-slate-600 hover:text-brand-500 hover:shadow-md transition-all duration-300">
+                    <i class="fab fa-facebook-f text-base"></i>
+                </a>
+                <a href="#" class="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center text-slate-600 hover:text-brand-500 hover:shadow-md transition-all duration-300">
+                    <i class="fab fa-tiktok text-base"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DE 5 BOTONES PRINCIPALES (CON LAS IMÁGENES PROPORCIONADAS) -->
+        <div class="w-full space-y-4 z-10">
+            
+            <!-- BOTÓN 1: RESERVA DIRECTA (Asistente interno) -->
+            <button onclick="toggleModal('modal-reserva')" class="pulse-btn w-full overflow-hidden rounded-2xl shadow-md hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 block focus:outline-none bg-white">
+                <img src="https://i.postimg.cc/3xP8bLvC/1-Cita.png" alt="Reservar Cita" class="img-button">
+            </button>
+
+            <!-- BOTÓN 2: TRATAMIENTOS Y PRECIOS -->
+            <button onclick="toggleModal('modal-servicios')" class="w-full overflow-hidden rounded-2xl shadow-md hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 block focus:outline-none bg-white">
+                <img src="https://i.postimg.cc/G2TSgQvQ/2-Tratamientos-Yprecios.png" alt="Tratamientos y Precios" class="img-button">
+            </button>
+
+            <!-- BOTÓN 3: UBICACIÓN -->
+            <a href="https://maps.app.goo.gl/7AnKapWpCCDh3v91A" target="_blank" class="w-full overflow-hidden rounded-2xl shadow-md hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 block bg-white">
+                <img src="https://i.postimg.cc/qv9JZm31/3-Ubcacion.png" alt="Ubicación" class="img-button">
+            </a>
+
+            <!-- BOTÓN 4: PROMOCIONES -->
+            <a href="https://wa.link/ne51k9" target="_blank" class="w-full overflow-hidden rounded-2xl shadow-md hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 block bg-white">
+                <img src="https://i.postimg.cc/25hkp4Qt/4-Promociones.png" alt="Promociones Especiales" class="img-button">
+            </a>
+
+            <!-- BOTÓN 5: ENLACE PERSONALIZADO (Google Maps) -->
+            <a href="https://wa.link/u8jawp" target="_blank" class="w-full overflow-hidden rounded-2xl shadow-md hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 block bg-white">
+                <img src="https://i.postimg.cc/CxWh6vqn/5-Contactanos.png" alt="Ubicación de la cabina" class="img-button">
+            </a>
+
+        </div>
+
+        <!-- SECCIÓN DE TESTIMONIOS -->
+        <div class="w-full mt-10">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 text-center mb-4">Lo que dicen mis pacientes</h3>
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 relative">
+                <i class="fa-solid fa-quote-left absolute top-4 left-4 text-slate-100 text-3xl"></i>
+                <div id="testimonial-container" class="relative z-10 transition-opacity duration-300">
+                    <p class="text-xs text-slate-600 italic leading-relaxed mb-3">
+                        "Las manos de Andrea son mágicas. Llegué con un dolor terrible en la espalda baja y salí flotando. Su cabina es súper limpia y el ambiente de relajación es absoluto."
+                    </p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-slate-800">— Carolina Mendoza</span>
+                        <div class="flex text-amber-400 text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DE LOGO / FOOTER -->
+        <footer class="mt-12 text-center text-[10px] text-slate-400 flex flex-col items-center gap-2">
+            <span class="font-semibold text-slate-500">Andrea Colpas • Masoterapia & Bienestar</span>
+            <span>© 2026 Todos los derechos reservados</span>
+        </footer>
+
+    </main>
+
+    <!-- MODAL 1: CARTA DE SERVICIOS -->
+    <div id="modal-servicios" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[85vh] flex flex-col animate-slide-up">
+            <!-- Header Modal -->
+            <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-gradient-to-r from-brand-50 to-white">
+                <div class="flex items-center gap-2">
+                    <span class="text-brand-500 text-xl"><i class="fa-solid fa-spa"></i></span>
+                    <h2 class="text-lg font-bold text-slate-900">Nuestros Tratamientos</h2>
+                </div>
+                <button onclick="toggleModal('modal-servicios')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <!-- Cuerpo Modal (Scrollable) -->
+            <div class="p-5 overflow-y-auto space-y-6">
+                <!-- Categoria 1: Masajes -->
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-brand-500 mb-3 flex items-center gap-1.5">
+                        <i class="fa-solid fa-hands"></i> Masoterapia Premium
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-100 hover:border-brand-200 transition-all">
+                            <div class="flex justify-between items-start mb-1">
+                                <h4 class="text-sm font-bold text-slate-900">Masaje Relajante & Holístico</h4>
+                                <span class="text-sm font-extrabold text-brand-500">$45.000</span>
+                            </div>
+                            <p class="text-xs text-slate-500">Elimina el estrés acumulado con aromaterapia, aceites calientes y técnicas manuales suaves de flujo constante. (60 min)</p>
+                        </div>
+                        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-100 hover:border-brand-200 transition-all">
+                            <div class="flex justify-between items-start mb-1">
+                                <h4 class="text-sm font-bold text-slate-900">Masaje Descontracturante Profundo</h4>
+                                <span class="text-sm font-extrabold text-brand-500">$55.000</span>
+                            </div>
+                            <p class="text-xs text-slate-500">Perfecto para aliviar dolores musculares severos, nudos y contracturas ocasionadas por mala postura o estrés deportivo. (60 min)</p>
+                        </div>
+                        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-100 hover:border-brand-200 transition-all">
+                            <div class="flex justify-between items-start mb-1">
+                                <h4 class="text-sm font-bold text-slate-900">Drenaje Linfático Manual</h4>
+                                <span class="text-sm font-extrabold text-brand-500">$60.000</span>
+                            </div>
+                            <p class="text-xs text-slate-500">Favorece la circulación linfática, ideal para postoperatorios, retención de líquidos e hinchazón general. (75 min)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categoria 2: Estetica -->
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-brand-500 mb-3 flex items-center gap-1.5">
+                        <i class="fa-solid fa-face-smile-beam"></i> Estética & Cuidado Facial
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-100 hover:border-brand-200 transition-all">
+                            <div class="flex justify-between items-start mb-1">
+                                <h4 class="text-sm font-bold text-slate-900">Limpieza Facial Profunda Premium</h4>
+                                <span class="text-sm font-extrabold text-brand-500">$50.000</span>
+                            </div>
+                            <p class="text-xs text-slate-500">Extracción de puntos negros, exfoliación ultrasónica, mascarilla descongestiva y nutrición celular profunda.</p>
+                        </div>
+                        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-100 hover:border-brand-200 transition-all">
+                            <div class="flex justify-between items-start mb-1">
+                                <h4 class="text-sm font-bold text-slate-900">Peeling Renovador & Ácido Hialurónico</h4>
+                                <span class="text-sm font-extrabold text-brand-500">$70.000</span>
+                            </div>
+                            <p class="text-xs text-slate-500">Tratamiento para unificar el tono de la piel, cerrar poros e hidratar intensamente rellenando líneas de expresión.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Boton Inferior -->
+            <div class="p-4 border-t border-slate-100 bg-slate-50 flex gap-2">
+                <button onclick="toggleModal('modal-servicios'); toggleModal('modal-reserva');" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 px-4 rounded-xl text-sm transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-calendar"></i> Agendar uno de estos
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: ASISTENTE DE AGENDAMIENTO INTERACTIVO -->
+    <div id="modal-reserva" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col animate-slide-up">
+            <!-- Header Modal -->
+            <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-gradient-to-r from-brand-50 to-white">
+                <div class="flex items-center gap-2">
+                    <span class="text-brand-500 text-xl"><i class="fa-solid fa-clock"></i></span>
+                    <h2 class="text-lg font-bold text-slate-900">Asistente de Cita</h2>
+                </div>
+                <button onclick="toggleModal('modal-reserva')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Cuerpo Modal Formulario -->
+            <div class="p-5 overflow-y-auto space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">1. Selecciona tu servicio:</label>
+                    <select id="booking-service" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none transition-all">
+                        <option value="Masaje Relajante (60 min)">💆‍♀️ Masaje Relajante - $45.000</option>
+                        <option value="Masaje Descontracturante (60 min)">💪 Masaje Descontracturante - $55.000</option>
+                        <option value="Drenaje Linfático (75 min)">🧬 Drenaje Linfático - $60.000</option>
+                        <option value="Limpieza Facial Profunda">✨ Limpieza Facial Profunda - $50.000</option>
+                        <option value="Peeling Renovador & Hialurónico">🌟 Peeling & Ácido Hialurónico - $70.000</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">2. Elige tu Día:</label>
+                    <input type="date" id="booking-date" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none transition-all">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">3. Elige el horario ideal:</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="selectTime(this, '09:00 AM')" class="time-slot py-2 px-1 text-xs border border-slate-200 rounded-lg font-medium hover:border-brand-500 hover:bg-brand-50 transition-all text-center">09:00 AM</button>
+                        <button type="button" onclick="selectTime(this, '11:00 AM')" class="time-slot py-2 px-1 text-xs border border-slate-200 rounded-lg font-medium hover:border-brand-500 hover:bg-brand-50 transition-all text-center">11:00 AM</button>
+                        <button type="button" onclick="selectTime(this, '02:00 PM')" class="time-slot py-2 px-1 text-xs border border-slate-200 rounded-lg font-medium hover:border-brand-500 hover:bg-brand-50 transition-all text-center">02:00 PM</button>
+                        <button type="button" onclick="selectTime(this, '04:00 PM')" class="time-slot py-2 px-1 text-xs border border-slate-200 rounded-lg font-medium hover:border-brand-500 hover:bg-brand-50 transition-all text-center">04:00 PM</button>
+                        <button type="button" onclick="selectTime(this, '06:00 PM')" class="time-slot py-2 px-1 text-xs border border-slate-200 rounded-lg font-medium hover:border-brand-500 hover:bg-brand-50 transition-all text-center">06:00 PM</button>
+                        <button type="button" onclick="selectTime(this, 'Otras horas')" class="time-slot py-2 px-1 text-xs border border-slate-200 rounded-lg font-medium hover:border-brand-500 hover:bg-brand-50 transition-all text-center text-slate-500">Otro horario</button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">4. Tu Nombre:</label>
+                    <input type="text" id="booking-name" placeholder="Ej. Camila Silva" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none transition-all">
+                </div>
+            </div>
+
+            <!-- Boton de Envio WhatsApp -->
+            <div class="p-4 border-t border-slate-100 bg-slate-50">
+                <button onclick="sendReservation()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-4 rounded-xl text-sm transition-all flex items-center justify-center gap-2 shadow-md shadow-emerald-500/20">
+                    <i class="fab fa-whatsapp text-lg"></i> Confirmar Cita por WhatsApp
+                </button>
+                <span class="block text-[10px] text-slate-400 text-center mt-2">La cita será confirmada por Andrea de inmediato.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: PROMOCIONES Y TARJETA DE FIDELIDAD -->
+    <div id="modal-promociones" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[85vh] flex flex-col animate-slide-up">
+            <!-- Header Modal -->
+            <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-gradient-to-r from-amber-50 to-white">
+                <div class="flex items-center gap-2">
+                    <span class="text-amber-500 text-xl"><i class="fa-solid fa-tags"></i></span>
+                    <h2 class="text-lg font-bold text-slate-900">Promociones y Fidelidad</h2>
+                </div>
+                <button onclick="toggleModal('modal-promociones')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Cuerpo Modal Promociones (Scrollable) -->
+            <div class="p-5 overflow-y-auto space-y-6">
+                <!-- Seccion 1: Promos Activas -->
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-brand-500 mb-3 flex items-center gap-1.5">
+                        <i class="fa-solid fa-star"></i> Promociones del Mes
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="p-3 bg-gradient-to-r from-rose-50 to-amber-50 rounded-xl border border-rose-100 relative">
+                            <span class="absolute top-2 right-2 bg-rose-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">HOT DEAL</span>
+                            <h4 class="text-xs font-bold text-rose-900">Combo Spa Relax Absoluto</h4>
+                            <p class="text-[11px] text-rose-700 mt-1">Masaje Relajante de 60 min + Exfoliación Corporal con sales de lavanda.</p>
+                            <div class="mt-2 flex items-center gap-2">
+                                <span class="text-xs line-through text-slate-400">$65.000</span>
+                                <span class="text-sm font-extrabold text-rose-600">$49.900</span>
+                            </div>
+                        </div>
+                        
+                        <div class="p-3 bg-gradient-to-r from-indigo-50 to-blue-50 rounded-xl border border-indigo-100">
+                            <h4 class="text-xs font-bold text-indigo-900">Dúo Renovación Facial & Espalda</h4>
+                            <p class="text-[11px] text-indigo-700 mt-1">Limpieza Facial Profunda + Masaje Descontracturante de Espalda (30 min).</p>
+                            <div class="mt-2 flex items-center gap-2">
+                                <span class="text-xs line-through text-slate-400">$85.000</span>
+                                <span class="text-sm font-extrabold text-indigo-600">$68.000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seccion 2: Tarjeta de Fidelidad -->
+                <div class="border-t border-slate-100 pt-5 text-center">
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-brand-500 mb-3 text-left flex items-center gap-1.5">
+                        <i class="fa-solid fa-gift"></i> Tarjeta de Regalo Digital
+                    </h3>
+                    <p class="text-xs text-slate-600 mb-4 text-left">
+                        ¡Por cada sesión de masoterapia presencial recibes un sello digital. <strong>¡Tu sexto masaje es completamente GRATIS!</strong>
+                    </p>
+
+                    <!-- Tarjeta Visual Premium -->
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-5 rounded-2xl shadow-xl relative overflow-hidden">
+                        <!-- Efecto brillo de fondo -->
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-brand-500/20 rounded-full blur-3xl"></div>
+                        
+                        <div class="flex justify-between items-start mb-6 relative z-10">
+                            <div class="text-left">
+                                <span class="text-[10px] uppercase tracking-widest text-slate-400">Wellness Loyalty Club</span>
+                                <h4 class="text-sm font-bold text-brand-100">Andrea Colpas Masoterapeuta</h4>
+                            </div>
+                            <i class="fa-solid fa-award text-amber-400 text-2xl"></i>
+                        </div>
+
+                        <!-- Grid de Sellos -->
+                        <div class="grid grid-cols-3 gap-4 relative z-10 mb-4">
+                            <!-- Sello 1 (Completado) -->
+                            <div onclick="toggleStamp(1)" id="stamp-1" class="aspect-square bg-slate-800 border-2 border-dashed border-amber-500/50 hover:border-amber-400 rounded-xl flex flex-col items-center justify-center cursor-pointer transition-all">
+                                <i class="fa-solid fa-circle-check text-amber-400 text-xl"></i>
+                                <span class="text-[9px] text-slate-300 mt-1 font-bold">Sesión 1</span>
+                            </div>
+                            <!-- Sello 2 (Completado) -->
+                            <div onclick="toggleStamp(2)" id="stamp-2" class="aspect-square bg-slate-800 border-2 border-dashed border-amber-500/50 hover:border-amber-400 rounded-xl flex flex-col items-center justify-center cursor-pointer transition-all">
+                                <i class="fa-solid fa-circle-check text-amber-400 text-xl"></i>
+                                <span class="text-[9px] text-slate-300 mt-1 font-bold">Sesión 2</span>
+                            </div>
+                            <!-- Sello 3 (Completado) -->
+                            <div onclick="toggleStamp(3)" id="stamp-3" class="aspect-square bg-slate-800 border-2 border-dashed border-amber-500/50 hover:border-amber-400 rounded-xl flex flex-col items-center justify-center cursor-pointer transition-all">
+                                <i class="fa-solid fa-circle-check text-amber-400 text-xl"></i>
+                                <span class="text-[9px] text-slate-300 mt-1 font-bold">Sesión 3</span>
+                            </div>
+                            <!-- Sello 4 (Pendiente) -->
+                            <div onclick="toggleStamp(4)" id="stamp-4" class="aspect-square bg-slate-800 border-2 border-dashed border-slate-700 hover:border-amber-500/50 rounded-xl flex flex-col items-center justify-center cursor-pointer transition-all">
+                                <i class="fa-solid fa-spa text-slate-600 text-lg"></i>
+                                <span class="text-[9px] text-slate-400 mt-1">Sesión 4</span>
+                            </div>
+                            <!-- Sello 5 (Pendiente) -->
+                            <div onclick="toggleStamp(5)" id="stamp-5" class="aspect-square bg-slate-800 border-2 border-dashed border-slate-700 hover:border-amber-500/50 rounded-xl flex flex-col items-center justify-center cursor-pointer transition-all">
+                                <i class="fa-solid fa-spa text-slate-600 text-lg"></i>
+                                <span class="text-[9px] text-slate-400 mt-1">Sesión 5</span>
+                            </div>
+                            <!-- Sello Regalo Gratis -->
+                            <div onclick="toggleStamp(6)" id="stamp-6" class="aspect-square bg-amber-500/10 border-2 border-dashed border-amber-500 rounded-xl flex flex-col items-center justify-center cursor-pointer transition-all">
+                                <i class="fa-solid fa-gift text-amber-500 text-xl animate-bounce"></i>
+                                <span class="text-[9px] text-amber-400 font-extrabold mt-1">¡GRATIS!</span>
+                            </div>
+                        </div>
+                        
+                        <span class="block text-[9px] text-slate-500 text-right italic">Toca una casilla para simular tu visita</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Boton de Envio -->
+            <div class="p-4 border-t border-slate-100 bg-slate-50 flex gap-2">
+                <button onclick="toggleModal('modal-promociones'); toggleModal('modal-reserva');" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 px-4 rounded-xl text-sm transition-all text-center">
+                    Quiero agendar con descuento
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: UBICACIÓN Y HORARIOS -->
+    <div id="modal-ubicacion" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[85vh] flex flex-col animate-slide-up">
+            <!-- Header Modal -->
+            <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-gradient-to-r from-emerald-50 to-white">
+                <div class="flex items-center gap-2">
+                    <span class="text-emerald-500 text-xl"><i class="fa-solid fa-map-location-dot"></i></span>
+                    <h2 class="text-lg font-bold text-slate-900">Ubicación & Horarios</h2>
+                </div>
+                <button onclick="toggleModal('modal-ubicacion')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Cuerpo Modal Ubicacion -->
+            <div class="p-5 overflow-y-auto space-y-5">
+                
+                <!-- Info de Dirección -->
+                <div class="flex gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
+                        <i class="fa-solid fa-location-dot text-base"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-900">Dirección de la Cabina</h4>
+                        <p class="text-xs text-slate-500 mt-0.5">Av. Principal de la Salud, Centro Profesional Bienestar, Consultorio 302</p>
+                    </div>
+                </div>
+
+                <!-- Simulación de Mapa Altamente Visual -->
+                <div class="w-full h-44 rounded-2xl overflow-hidden border border-slate-100 shadow-inner relative bg-slate-200 flex items-center justify-center">
+                    <img src="https://placehold.co/600x300/e2e8f0/5170ff?text=Mapa+Consultorio+Andrea+Colpas" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-slate-900/20 flex flex-col items-center justify-center gap-2">
+                        <span class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg text-brand-500 animate-bounce">
+                            <i class="fa-solid fa-location-crosshairs text-xl"></i>
+                        </span>
+                        <a href="https://maps.app.goo.gl/7AnKapWpCCDh3v91A" target="_blank" class="bg-slate-900/90 text-white text-[11px] font-bold py-1.5 px-3 rounded-full hover:bg-slate-800 transition-all shadow-md">
+                            <i class="fa-solid fa-route text-brand-500 mr-1"></i> Ver en Google Maps
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Horarios de atención -->
+                <div>
+                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2 flex items-center gap-1.5"><i class="fa-regular fa-clock"></i> Horarios Disponibles</h4>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-xs p-2.5 bg-slate-50 rounded-lg">
+                            <span class="font-bold text-slate-700">Lunes a Viernes</span>
+                            <span class="text-slate-600">08:00 AM — 07:00 PM</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs p-2.5 bg-slate-50 rounded-lg">
+                            <span class="font-bold text-slate-700">Sábados</span>
+                            <span class="text-slate-600">09:00 AM — 05:00 PM</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs p-2.5 bg-slate-50 rounded-lg">
+                            <span class="font-bold text-rose-700">Domingos y Festivos</span>
+                            <span class="text-rose-600 font-medium">Solo cita previa de emergencia</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Botón Inferior -->
+            <div class="p-4 border-t border-slate-100 bg-slate-50 flex gap-2">
+                <button onclick="toggleModal('modal-ubicacion')" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-4 rounded-xl text-sm transition-all text-center">
+                    Cerrar Ventana
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de Notificación Personalizado (Reemplazo elegante de alert) -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 bg-slate-900/95 backdrop-blur-md text-white text-xs py-3 px-5 rounded-2xl shadow-2xl z-[100] hidden transition-all duration-300 transform translate-y-[-20px] opacity-0 flex items-center gap-2.5 border border-white/10">
+        <span id="toast-icon" class="text-brand-500"></span>
+        <span id="toast-message" class="font-medium"></span>
+    </div>
+
+    <!-- JAVASCRIPT: Control interactivo de la página -->
+    <script>
+        // Setear fecha mínima en el selector de citas (hoy mismo)
+        const dateInput = document.getElementById('booking-date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+        dateInput.value = today;
+
+        // Función auxiliar para notificaciones premium personalizadas
+        function showToast(message, icon = 'fa-circle-info') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+            
+            toastIcon.innerHTML = `<i class="fa-solid ${icon}"></i>`;
+            toastMessage.innerText = message;
+            
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-[-20px]', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+            }, 10);
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-[-20px]', 'opacity-0');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 300);
+            }, 4000);
+        }
+
+        // Gestión de Horario Seleccionado
+        let selectedTimeSlot = '';
+        function selectTime(button, time) {
+            // Remover estilo de todos los slots de tiempo
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.classList.remove('bg-brand-500', 'text-white', 'border-brand-500');
+                slot.classList.add('border-slate-200', 'text-slate-700');
+            });
+            // Añadir estilo al seleccionado
+            button.classList.remove('border-slate-200', 'text-slate-700');
+            button.classList.add('bg-brand-500', 'text-white', 'border-brand-500');
+            selectedTimeSlot = time;
+        }
+
+        // Gestión de Apertura/Cierre de Modales
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            } else {
+                modal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+
+        // Simulación interactiva de la tarjeta de fidelidad
+        function toggleStamp(stampNumber) {
+            const stamp = document.getElementById(`stamp-${stampNumber}`);
+            if (stampNumber === 6) {
+                // Sello especial de premio
+                showToast("🎉 ¡Felicidades! Al completar tus 5 visitas presenciales, Andrea te regalará tu 6to masaje totalmente gratis.", "fa-gift");
+                return;
+            }
+            
+            const hasCheck = stamp.querySelector('.fa-circle-check');
+            if (hasCheck) {
+                // Quitar sello
+                stamp.innerHTML = `
+                    <i class="fa-solid fa-spa text-slate-600 text-lg"></i>
+                    <span class="text-[9px] text-slate-400 mt-1">Sesión ${stampNumber}</span>
+                `;
+                stamp.classList.remove('border-amber-500/50');
+                stamp.classList.add('border-slate-700');
+            } else {
+                // Poner sello
+                stamp.innerHTML = `
+                    <i class="fa-solid fa-circle-check text-amber-400 text-xl"></i>
+                    <span class="text-[9px] text-slate-300 mt-1 font-bold">Sesión ${stampNumber}</span>
+                `;
+                stamp.classList.remove('border-slate-700');
+                stamp.classList.add('border-amber-500/50');
+            }
+        }
+
+        // Enviar Reserva a WhatsApp formateada elegantemente
+        function sendReservation() {
+            const service = document.getElementById('booking-service').value;
+            const date = document.getElementById('booking-date').value;
+            const name = document.getElementById('booking-name').value;
+
+            if (!name) {
+                showToast("Por favor introduce tu nombre completo para agendar la cita.", "fa-triangle-exclamation text-brand-500");
+                return;
+            }
+
+            if (!selectedTimeSlot) {
+                showToast("Por favor selecciona tu horario de preferencia.", "fa-triangle-exclamation text-brand-500");
+                return;
+            }
+
+            // Formatear mensaje para Andrea
+            const formattedDate = new Date(date).toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            const message = `Hola Andrea! Mi nombre es *${name}* y me gustaría agendar una cita de bienestar:\n\n` +
+                            `• *Servicio:* ${service}\n` +
+                            `• *Día:* ${formattedDate}\n` +
+                            `• *Hora preferida:* ${selectedTimeSlot}\n\n` +
+                            `¿Tienes disponibilidad para esta fecha? ¡Muchas gracias!`;
+
+            // Codificar el texto de WhatsApp
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Reemplazar con el número de teléfono real del usuario
+            const phoneNumber = "584142715094"; 
+            window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+        }
+
+        // Testimonios dinámicos
+        const testimonials = [
+            {
+                quote: "Las manos de Andrea son mágicas. Llegué con un dolor terrible en la espalda baja y salí flotando. Su cabina es súper limpia y el ambiente de relajación es absoluto.",
+                author: "Carolina Mendoza"
+            },
+            {
+                quote: "El tratamiento facial con ácido hialurónico me dejó la piel súper luminosa y suave. Su profesionalismo es de 10 estrellas. Totalmente recomendada.",
+                author: "Valeria Gómez"
+            },
+            {
+                quote: "Excelente atención y puntualidad. Los masajes descontracturantes de Andrea son vitales para mí como deportista. Sabe exactamente dónde aplicar la presión.",
+                author: "Mauricio Restrepo"
+            }
+        ];
+
+        let testimonialIndex = 0;
+        setInterval(() => {
+            const container = document.getElementById('testimonial-container');
+            if (container) {
+                container.style.opacity = '0';
+                
+                setTimeout(() => {
+                    testimonialIndex = (testimonialIndex + 1) % testimonials.length;
+                    container.innerHTML = `
+                        <p class="text-xs text-slate-600 italic leading-relaxed mb-3">
+                            "${testimonials[testimonialIndex].quote}"
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold text-slate-800">— ${testimonials[testimonialIndex].author}</span>
+                            <div class="flex text-amber-400 text-[10px]">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    `;
+                    container.style.opacity = '1';
+                }, 300);
+            }
+        }, 5500);
+
+    </script>
+</body>
+</html>
